@@ -13,6 +13,8 @@
     <nav class="site-nav" aria-label="Primary navigation">
       <a class="active" href="index.html">Home</a>
       <span aria-hidden="true">|</span>
+      <a href="cv.html">CV</a>
+      <span aria-hidden="true">|</span>
       <a href="contact.html">Contact</a>
     </nav>
   </header>
@@ -36,11 +38,56 @@
     </p>
   </main>
 
-  <section id="projects" class="projects-section" aria-labelledby="projects-title" hidden>
+  <section id="projects" class="projects-section" aria-labelledby="projects-title">
     <h2 id="projects-title" class="section-title">Projects</h2>
     <ul class="project-list" aria-label="Project list">
-      <li class="project-item empty-note">Projects will be added here.</li>
+      <li class="project-card">
+        <div class="project-body">
+          <p class="project-tag">arXiv preprint &middot; 2026</p>
+          <h3 class="project-title">
+            <a href="https://spice-lab.org/projects/HiT/" target="_blank" rel="noopener">HiT: Human Inertial Transformer</a>
+          </h3>
+          <p class="project-authors">
+            Yiquan Li*, <strong>Jiawei Zhang</strong>*, Chenfeng Gao, Karan Ahuja
+          </p>
+          <p class="project-note">* Equal contribution</p>
+          <p class="project-links">
+            <a class="project-link" href="https://arxiv.org/abs/2611.36562" target="_blank" rel="noopener">arXiv<svg class="project-link-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg></a>
+            <a class="project-link" href="https://spice-lab.org/projects/HiT/" target="_blank" rel="noopener">Project page<svg class="project-link-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg></a>
+          </p>
+        </div>
+        <a class="project-media" href="https://spice-lab.org/projects/HiT/" target="_blank" rel="noopener" aria-label="Open the HiT project page">
+          <video
+            class="project-video"
+            width="880"
+            height="712"
+            poster="assets/hit_teaser.jpg"
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="metadata"
+            aria-label="Animation: IMU signals from the head, the right forearm and the left thigh are turned into a full-body pose, each sensor is located on the body, and the activity is named and described."
+          >
+            <source src="assets/hit_teaser.mp4" type="video/mp4" />
+          </video>
+        </a>
+      </li>
     </ul>
   </section>
+
+  <script>
+    // People who ask for reduced motion get the still poster frame instead of a looping clip.
+    (function () {
+      var video = document.querySelector(".project-video");
+      if (!video || !window.matchMedia) {
+        return;
+      }
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        video.removeAttribute("autoplay");
+        video.pause();
+      }
+    })();
+  </script>
 </body>
 </html>
