@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700;800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400..800&display=swap");
 
 :root {
   --text: #262626;
@@ -100,18 +100,37 @@ a:focus {
   gap: 12px;
   color: var(--muted);
   font-size: 1.48rem;
-  font-weight: 700;
+  font-weight: 400;
   line-height: 1.4;
   transition: color 360ms ease;
 }
 
 .site-nav a {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
   color: var(--link);
+  font-weight: 400;
+  transition:
+    color 260ms ease,
+    font-weight 200ms ease;
 }
 
+/* Reserve the bold width so neighbouring links do not shift when one turns bold. */
+.site-nav a::after {
+  content: attr(data-text);
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  font-weight: 700;
+  pointer-events: none;
+  user-select: none;
+}
+
+.site-nav a:hover,
+.site-nav a:focus-visible,
 .site-nav a.active {
-  color: var(--link);
-  font-weight: 800;
+  font-weight: 700;
 }
 
 .home-layout {
